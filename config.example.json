@@ -1,0 +1,6 @@
+{
+  "email": "your-email@icloud.com",
+  "app_password": "your-app-specific-password-here",
+  "smtp_server": "smtp.mail.me.com",
+  "smtp_port": 587
+}
