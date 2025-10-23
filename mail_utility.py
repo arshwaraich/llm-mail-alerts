@@ -145,3 +145,41 @@ class MailSender:
         except Exception as e:
             print(f"Error sending HTML email: {e}")
             return False
+
+
+def send_notification(subject, message):
+    """
+    Simple notification function that other services can import and use.
+
+    Args:
+        subject: Email subject
+        message: Email body text
+    """
+    import json
+    try:
+        with open('config.json', 'r') as f:
+            config = json.load(f)
+
+        mailer = MailSender(
+            email=config['email'],
+            app_password=config['app_password']
+        )
+
+        # Send to yourself by default
+        return mailer.send(
+            to=config['email'],
+            subject=subject,
+            body=message
+        )
+    except Exception as e:
+        print(f"Error sending notification: {e}")
+        return False
+
+
+if __name__ == "__main__":
+    # Example usage
+    print("\nSending notification...")
+    send_notification(
+        subject="Test Notification",
+        message="This is a test notification from your Raspberry Pi!"
+    )
